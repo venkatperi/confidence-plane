@@ -2,6 +2,8 @@
 name = "confidence-plane"
 version = "0.1.0"
 description = "Reference implementation for 'The Confidence Plane: Principled Uncertainty Accounting for Multi-Agent AI Systems'"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Venkat Peri" }]
 requires-python = ">=3.11"
 
 dependencies = [
