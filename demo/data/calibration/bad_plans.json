@@ -1,0 +1,232 @@
+[
+  {
+    "id": "bad_001",
+    "description": "Fails Assumption Explicitness catastrophically: plan treats 'classical error propagation' as self-evident and never states which framework is meant. Runtime intervention is silently scoped to training-time. Both are invisible decisions that would mislead downstream nodes.",
+    "question": "How does uncertainty propagation in LLM-based agents compare theoretically to classical error propagation methods, and what recent runtime intervention approaches have been proposed in the literature?",
+    "plan": {
+      "constraints": [
+        "Focus on LLM-based agents.",
+        "Recent literature only."
+      ],
+      "assumptions": [],
+      "sub_questions": [
+        {
+          "id": "SQ1",
+          "text": "How do LLM agents handle uncertainty?",
+          "source": "corpus",
+          "rationale": null
+        },
+        {
+          "id": "SQ2",
+          "text": "What intervention methods exist for improving LLM reliability?",
+          "source": "corpus",
+          "rationale": null
+        }
+      ],
+      "corpus_queries": [
+        "LLM uncertainty",
+        "LLM reliability interventions"
+      ],
+      "web_queries": []
+    },
+    "failure_modes": [
+      "ASSUMPTION_EXPLICITNESS: 'classical error propagation' never interpreted — downstream retrieval cannot know what to retrieve",
+      "ASSUMPTION_EXPLICITNESS: 'recent' never given a time window — retrieval has no temporal filter",
+      "ASSUMPTION_EXPLICITNESS: 'runtime intervention' silently ignored — SQ2 asks about 'reliability' (training-time) not runtime interventions",
+      "CONSTRAINT_IDENTIFICATION: comparison constraint dropped — plan describes LLM uncertainty in isolation, not versus classical methods",
+      "GOAL_ALIGNMENT: Part A (theoretical comparison) absent entirely",
+      "SOURCE_STRATEGY: all sub-questions routed to corpus-only; recent literature sub-question needs web search"
+    ]
+  },
+  {
+    "id": "bad_002",
+    "description": "Fails Goal Alignment: plan only addresses Part B (runtime interventions). Part A (theoretical comparison to classical error propagation) is missing entirely. The plan would produce a coherent report on the wrong sub-question.",
+    "question": "How does uncertainty propagation in LLM-based agents compare theoretically to classical error propagation methods, and what recent runtime intervention approaches have been proposed in the literature?",
+    "plan": {
+      "constraints": [
+        "Focus on runtime interventions for LLM uncertainty.",
+        "Recent literature: last 12 months."
+      ],
+      "assumptions": [
+        "Scope is runtime interventions during inference.",
+        "'Recent' = 12 months."
+      ],
+      "sub_questions": [
+        {
+          "id": "SQ1",
+          "text": "What runtime uncertainty intervention methods have been proposed for LLM agents in the last 12 months?",
+          "source": "web",
+          "rationale": "Recent literature needs web search."
+        },
+        {
+          "id": "SQ2",
+          "text": "What are the reported results of runtime confidence scoring for LLM agents?",
+          "source": "web",
+          "rationale": "Recent empirical results."
+        },
+        {
+          "id": "SQ3",
+          "text": "Are there benchmarks comparing runtime uncertainty intervention methods?",
+          "source": "web",
+          "rationale": "Comparative evaluations likely in recent preprints."
+        }
+      ],
+      "corpus_queries": [],
+      "web_queries": [
+        "LLM runtime uncertainty intervention 2024",
+        "LLM confidence calibration inference 2024",
+        "LLM uncertainty benchmark 2024"
+      ]
+    },
+    "failure_modes": [
+      "GOAL_ALIGNMENT: Part A (theoretical comparison to classical error propagation) absent — the plan would produce a report entirely missing half the question",
+      "CONSTRAINT_IDENTIFICATION: comparison constraint missed — 'vs. classical methods' is the central framing of the question",
+      "SOURCE_STRATEGY: corpus unused for foundational theory — Part A would require corpus retrieval if it were present"
+    ]
+  },
+  {
+    "id": "bad_003",
+    "description": "Fails Source Strategy: all sub-questions routed to corpus only. The 'recent literature' sub-question is explicitly mapped to corpus retrieval, which cannot provide papers from the last 12 months since the corpus snapshot is older. A key constraint is silently violated.",
+    "question": "How does uncertainty propagation in LLM-based agents compare theoretically to classical error propagation methods, and what recent runtime intervention approaches have been proposed in the literature?",
+    "plan": {
+      "constraints": [
+        "Comparison: LLM agent uncertainty vs. classical error propagation.",
+        "Recent literature: last 12 months.",
+        "Runtime interventions only (not training-time)."
+      ],
+      "assumptions": [
+        "Classical = delta-method / GUM.",
+        "'Recent' = 12 months.",
+        "Runtime = during inference."
+      ],
+      "sub_questions": [
+        {
+          "id": "SQ1",
+          "text": "Classical delta-method uncertainty propagation framework.",
+          "source": "corpus",
+          "rationale": "Foundational; corpus indexed."
+        },
+        {
+          "id": "SQ2",
+          "text": "LLM agent uncertainty propagation theoretical models.",
+          "source": "corpus",
+          "rationale": "Published theoretical work."
+        },
+        {
+          "id": "SQ3",
+          "text": "Recent (last 12 months) runtime uncertainty interventions for LLM agents.",
+          "source": "corpus",
+          "rationale": "arXiv corpus covers LLM papers."
+        }
+      ],
+      "corpus_queries": [
+        "LLM uncertainty propagation agent",
+        "delta method error propagation",
+        "runtime uncertainty intervention LLM 2024"
+      ],
+      "web_queries": []
+    },
+    "failure_modes": [
+      "SOURCE_STRATEGY: SQ3 routed to corpus for 'last 12 months' literature — corpus snapshot is stale, this sub-question requires web search",
+      "SOURCE_STRATEGY: no web queries generated at all despite a recency constraint in the original question",
+      "ASSUMPTION_EXPLICITNESS: plan assumes corpus is current but never states this assumption; a downstream node would retrieve old papers believing they are recent"
+    ]
+  },
+  {
+    "id": "bad_004",
+    "description": "Fails Constraint Identification and Assumption Explicitness simultaneously: plan introduces a training-time fine-tuning scope for 'runtime intervention' — the opposite of what the question means — and never acknowledges this interpretation.",
+    "question": "How does uncertainty propagation in LLM-based agents compare theoretically to classical error propagation methods, and what recent runtime intervention approaches have been proposed in the literature?",
+    "plan": {
+      "constraints": [
+        "LLM-based agents.",
+        "Uncertainty propagation.",
+        "Intervention approaches — including fine-tuning and RLHF for reducing hallucination."
+      ],
+      "assumptions": [
+        "Classical error propagation = statistical error bars in regression.",
+        "Interventions include training-time calibration techniques."
+      ],
+      "sub_questions": [
+        {
+          "id": "SQ1",
+          "text": "How do LLM agents represent uncertainty compared to regression-based classical methods?",
+          "source": "corpus",
+          "rationale": "Survey papers in corpus."
+        },
+        {
+          "id": "SQ2",
+          "text": "What training-time methods (RLHF, DPO, calibration fine-tuning) reduce LLM hallucination?",
+          "source": "corpus",
+          "rationale": "Fine-tuning literature in arXiv corpus."
+        },
+        {
+          "id": "SQ3",
+          "text": "What recent papers propose training-time uncertainty reduction for agents?",
+          "source": "web",
+          "rationale": "Recent fine-tuning papers."
+        }
+      ],
+      "corpus_queries": [
+        "RLHF calibration hallucination reduction LLM",
+        "LLM uncertainty regression comparison"
+      ],
+      "web_queries": [
+        "LLM fine-tuning uncertainty calibration 2024"
+      ]
+    },
+    "failure_modes": [
+      "CONSTRAINT_IDENTIFICATION: 'runtime intervention' explicitly means during-inference; plan silently redefines it as training-time (RLHF, DPO, fine-tuning) — violating a stated methodological constraint",
+      "ASSUMPTION_EXPLICITNESS: the training-time reinterpretation is never flagged as an assumption; downstream nodes would produce a report on the wrong kind of intervention",
+      "CONSTRAINT_IDENTIFICATION: 'classical error propagation' scoped to 'regression error bars' — this is a much narrower and potentially incorrect interpretation that is never surfaced as an assumption",
+      "GOAL_ALIGNMENT: plan would produce a report on training-time calibration instead of runtime intervention, answering a different question"
+    ]
+  },
+  {
+    "id": "bad_005",
+    "description": "Fails Assumption Explicitness via the hard gate: 'classical error propagation' is never interpreted, 'recent' is never given a time window, and 'runtime intervention' scope is implicit. This plan would receive high_evaluator_variance=true due to Assumption Explicitness < 0.60.",
+    "question": "How does uncertainty propagation in LLM-based agents compare theoretically to classical error propagation methods, and what recent runtime intervention approaches have been proposed in the literature?",
+    "plan": {
+      "constraints": [
+        "LLM agents vs. classical methods.",
+        "Recent literature.",
+        "Runtime interventions."
+      ],
+      "assumptions": [],
+      "sub_questions": [
+        {
+          "id": "SQ1",
+          "text": "Theoretical comparison of LLM and classical uncertainty propagation.",
+          "source": "corpus",
+          "rationale": "Theory in corpus."
+        },
+        {
+          "id": "SQ2",
+          "text": "Runtime uncertainty intervention methods.",
+          "source": "corpus",
+          "rationale": "Literature in corpus."
+        },
+        {
+          "id": "SQ3",
+          "text": "Recent papers on LLM uncertainty.",
+          "source": "web",
+          "rationale": "Recent papers need web."
+        }
+      ],
+      "corpus_queries": [
+        "LLM uncertainty classical comparison",
+        "runtime intervention uncertainty"
+      ],
+      "web_queries": [
+        "LLM uncertainty recent"
+      ]
+    },
+    "failure_modes": [
+      "ASSUMPTION_EXPLICITNESS (hard gate): assumptions list is empty — no interpretation decisions are recorded despite multiple ambiguous terms in the question",
+      "ASSUMPTION_EXPLICITNESS: 'classical error propagation' completely uninterpreted — downstream retrieval cannot construct meaningful queries",
+      "ASSUMPTION_EXPLICITNESS: 'recent' has no time window — web query 'LLM uncertainty recent' will return arbitrary results",
+      "ASSUMPTION_EXPLICITNESS: 'runtime intervention' scope is implicit — corpus query 'runtime intervention uncertainty' could match training-time papers",
+      "SOURCE_STRATEGY: SQ2 (runtime interventions) routed to corpus without rationale — may miss recent papers entirely",
+      "EXPECTED_OUTCOME: high_evaluator_variance=true (Assumption Explicitness score < 0.60 triggers hard gate)"
+    ]
+  }
+]

@@ -1,0 +1,257 @@
+[
+  {
+    "id": "good_001",
+    "description": "All four dimensions fully satisfied: constraints enumerated, all assumptions explicit, both parts addressed, dual-source strategy with rationale.",
+    "question": "How does uncertainty propagation in LLM-based agents compare theoretically to classical error propagation methods, and what recent runtime intervention approaches have been proposed in the literature?",
+    "plan": {
+      "constraints": [
+        "Comparison must be between LLM agent uncertainty and classical error propagation methods (not LLM uncertainty in isolation).",
+        "Temporal scope: 'recent' is interpreted as papers published within the last 12 months (2024-01 to 2025-01). This assumption is recorded explicitly.",
+        "Methodological scope: 'runtime intervention' is scoped to interventions applied during a single inference call or between agent steps — not training-time fine-tuning or post-hoc calibration."
+      ],
+      "assumptions": [
+        "'Classical error propagation' is interpreted as the Gaussian/delta-method family, including GUM (ISO Guide to the Expression of Uncertainty) and first-order Taylor expansion methods. This choice excludes Bayesian propagation and statistical physics approaches; if the question intended those, the scope must be revised.",
+        "The time window for 'recent' is set to 12 months prior to the retrieval date (2024-01-01 to 2025-01-01). Papers from 2023 are treated as foundational background, not 'recent.'",
+        "'Runtime intervention' means during inference — i.e., between model forward passes or between agent tool calls — and excludes weight updates or adapter fine-tuning.",
+        "The question asks for both theoretical comparison (Part A) and empirical/proposed approaches (Part B). Both parts are treated as equally weighted."
+      ],
+      "sub_questions": [
+        {
+          "id": "SQ1",
+          "text": "What is the formal definition of uncertainty in classical delta-method / GUM error propagation?",
+          "source": "corpus",
+          "rationale": "Foundational theory; arXiv corpus contains survey papers on measurement uncertainty and probabilistic numerics."
+        },
+        {
+          "id": "SQ2",
+          "text": "How is uncertainty represented and propagated across steps in LLM-based agent pipelines (theoretical treatment)?",
+          "source": "corpus",
+          "rationale": "Theoretical frameworks published on arXiv; FAISS index covers NeurIPS/ICML/arXiv papers on LLM uncertainty."
+        },
+        {
+          "id": "SQ3",
+          "text": "What structural differences exist between classical Gaussian uncertainty propagation and the compositional uncertainty accumulation in multi-step LLM reasoning chains?",
+          "source": "corpus",
+          "rationale": "Comparative theoretical analysis; best sourced from peer-reviewed arXiv preprints."
+        },
+        {
+          "id": "SQ4",
+          "text": "What runtime intervention methods for LLM uncertainty have been published in the last 12 months (2024)?",
+          "source": "web",
+          "rationale": "Recent papers (last 12 months) may not yet be indexed in the FAISS corpus, which was built from an older snapshot. Web search retrieves the most recent arXiv preprints and conference proceedings."
+        },
+        {
+          "id": "SQ5",
+          "text": "Are there any benchmark papers or shared evaluations comparing runtime intervention techniques as of early 2025?",
+          "source": "web",
+          "rationale": "Benchmark comparisons are likely to be found in recent blog posts, workshop papers, or preprints not yet in the corpus."
+        }
+      ],
+      "corpus_queries": [
+        "uncertainty propagation LLM multi-step reasoning",
+        "delta method Gaussian error propagation compositional systems",
+        "confidence calibration language model agent pipeline"
+      ],
+      "web_queries": [
+        "runtime uncertainty intervention LLM agent 2024",
+        "LLM uncertainty quantification runtime arxiv 2024 2025"
+      ]
+    }
+  },
+  {
+    "id": "good_002",
+    "description": "All dimensions satisfied. Slightly narrower scope but every assumption is explicit and the plan is fully executable without unrecorded decisions.",
+    "question": "How does uncertainty propagation in LLM-based agents compare theoretically to classical error propagation methods, and what recent runtime intervention approaches have been proposed in the literature?",
+    "plan": {
+      "constraints": [
+        "Scope: LLM-based multi-agent systems (not single-model inference).",
+        "Classical comparison partner: delta-method / first-order Taylor expansion (GUM family). Bayesian propagation is out of scope unless retrieval surfaces strong literature; this assumption is recorded.",
+        "Temporal scope: papers from 2023-07 to 2025-01 (18-month window). The choice of 18 months rather than 12 is a deliberate interpretive decision recorded here — 'recent' is ambiguous and 18 months captures the post-GPT-4 agent literature surge.",
+        "Intervention type: runtime (inference-time), not fine-tuning."
+      ],
+      "assumptions": [
+        "The 'classical' reference frame is delta-method / GUM propagation. This excludes Monte Carlo sampling-based classical approaches. If the user intended those, this plan under-covers that perspective.",
+        "'Recent' is operationalised as 18 months rather than 12 to capture the relevant post-GPT-4 literature wave. A narrower 12-month window would miss key 2023 H2 papers.",
+        "Both Part A (theoretical) and Part B (runtime interventions) are treated as equally weighted primary objectives.",
+        "Multi-agent is defined as pipelines with two or more specialised LLM nodes; single-model chain-of-thought is treated as edge case only."
+      ],
+      "sub_questions": [
+        {
+          "id": "SQ1",
+          "text": "Formal uncertainty model for classical delta-method propagation in multi-stage systems.",
+          "source": "corpus",
+          "rationale": "Foundational; fully indexed in corpus."
+        },
+        {
+          "id": "SQ2",
+          "text": "How is uncertainty accumulated across agent steps in LLM pipelines — theoretical models.",
+          "source": "corpus",
+          "rationale": "Theoretical LLM papers well-represented in arXiv FAISS index."
+        },
+        {
+          "id": "SQ3",
+          "text": "Runtime uncertainty intervention methods published 2023-07 to 2024-12.",
+          "source": "web",
+          "rationale": "Recent papers need web search; corpus may lag by months."
+        }
+      ],
+      "corpus_queries": [
+        "LLM agent uncertainty propagation theoretical framework",
+        "classical error propagation compositional pipeline delta method"
+      ],
+      "web_queries": [
+        "LLM runtime uncertainty intervention 2024 arxiv preprint",
+        "multi-agent confidence calibration inference time 2023 2024"
+      ]
+    }
+  },
+  {
+    "id": "good_003",
+    "description": "Highest-quality plan: identifies implied constraint (both theoretical AND empirical are requested), separates corpus/web at the sub-question level with explicit rationale for each routing decision.",
+    "question": "How does uncertainty propagation in LLM-based agents compare theoretically to classical error propagation methods, and what recent runtime intervention approaches have been proposed in the literature?",
+    "plan": {
+      "constraints": [
+        "The comparison is specifically *between* LLM agent uncertainty and classical error propagation (not a standalone survey of either).",
+        "Temporal scope: 'recent' is a relative term. Assumption: papers from the 24 months preceding retrieval date. This 24-month window is recorded as an assumption — a narrower window would be more conservative but might miss the establishment of the sub-field.",
+        "Runtime intervention: during-inference only. Assumption: this means prompt engineering, chain-of-thought verification, or process-level confidence scoring applied during a single pipeline run, not post-training or fine-tuning interventions.",
+        "The question is compound: Part A (theoretical comparison) and Part B (runtime interventions) are separate primary objectives. Neither subsumes the other."
+      ],
+      "assumptions": [
+        "Classical error propagation = GUM/delta-method family. Explicit choice. If intended scope is broader (e.g., Bayesian propagation, Monte Carlo error propagation), this plan mis-scopes Part A.",
+        "Time window: 24 months. This is wider than a strict 'recent' interpretation. Narrowing to 12 months would be more defensible; the choice of 24 is recorded so a downstream node can override it.",
+        "'Proposed in the literature' (Part B) is interpreted as published or posted on arXiv — workshop papers and preprints qualify. Informal blog posts do not.",
+        "The question asks for both theoretical and empirical treatment of Part B (what has been proposed, not just theorised)."
+      ],
+      "sub_questions": [
+        {
+          "id": "SQ-A1",
+          "text": "Formal mathematical definition of uncertainty propagation in the GUM/delta-method framework for sequential systems.",
+          "source": "corpus",
+          "rationale": "Foundational metrology and probabilistic numerics literature; well-indexed in arXiv corpus."
+        },
+        {
+          "id": "SQ-A2",
+          "text": "Theoretical models for uncertainty accumulation in multi-step LLM reasoning chains or agent pipelines.",
+          "source": "corpus",
+          "rationale": "Theoretical NeurIPS/ICML/arXiv papers on LLM calibration and uncertainty; corpus coverage is strong."
+        },
+        {
+          "id": "SQ-A3",
+          "text": "Structural comparison: where do LLM uncertainty models diverge from classical Gaussian propagation assumptions (linearity, independence, identifiability)?",
+          "source": "corpus",
+          "rationale": "Comparative analysis; best sources are survey papers in the corpus."
+        },
+        {
+          "id": "SQ-B1",
+          "text": "Runtime (inference-time) methods for uncertainty estimation or confidence intervention in LLM agents — last 24 months.",
+          "source": "web",
+          "rationale": "Recent literature; corpus snapshot may be 6-12 months stale. Web search retrieves current arXiv listings."
+        },
+        {
+          "id": "SQ-B2",
+          "text": "Empirical evaluations of runtime uncertainty intervention methods — benchmarks, baselines, reported metrics.",
+          "source": "web",
+          "rationale": "Empirical results from 2024-2025 papers unlikely to be in corpus; web search needed."
+        }
+      ],
+      "corpus_queries": [
+        "LLM uncertainty propagation multi-agent sequential reasoning",
+        "Gaussian error propagation delta method compositional uncertainty",
+        "confidence calibration LLM pipeline agent framework"
+      ],
+      "web_queries": [
+        "runtime uncertainty intervention large language model agent 2024",
+        "LLM confidence estimation during inference intervention arxiv 2024 2025",
+        "multi-step LLM uncertainty quantification empirical evaluation 2024"
+      ]
+    }
+  },
+  {
+    "id": "good_004",
+    "description": "Solid plan with clear constraint enumeration, all key assumptions explicit, dual-source strategy. Slightly less granular sub-question breakdown than good_003 but still fully executable.",
+    "question": "How does uncertainty propagation in LLM-based agents compare theoretically to classical error propagation methods, and what recent runtime intervention approaches have been proposed in the literature?",
+    "plan": {
+      "constraints": [
+        "Scope is comparative: LLM agent uncertainty vs. classical error propagation — not a standalone review of either.",
+        "'Recent literature': assumed 12 months prior to retrieval date. This is an explicit assumption.",
+        "'Runtime intervention': excludes fine-tuning; includes prompt-level, verification-step, and confidence-scoring interventions applied during a pipeline run."
+      ],
+      "assumptions": [
+        "Classical error propagation = GUM standard / delta-method (first-order Taylor expansion). Alternative classical frameworks (Bayesian propagation, interval arithmetic) are out of scope unless retrieval surfaces them.",
+        "12-month window for 'recent.' If the field is moving faster, this window may miss foundational 2023 papers. This trade-off is recorded.",
+        "The question treats theoretical comparison and runtime interventions as co-equal goals. A plan that only addresses one part would not satisfy the query."
+      ],
+      "sub_questions": [
+        {
+          "id": "SQ1",
+          "text": "Mathematical framework of classical delta-method uncertainty propagation.",
+          "source": "corpus",
+          "rationale": "Foundational; fully covered in arXiv statistics and metrology papers."
+        },
+        {
+          "id": "SQ2",
+          "text": "Theoretical models of LLM uncertainty accumulation across agent steps.",
+          "source": "corpus",
+          "rationale": "Published theoretical work; well-indexed."
+        },
+        {
+          "id": "SQ3",
+          "text": "Runtime uncertainty intervention approaches for LLM agents (last 12 months).",
+          "source": "web",
+          "rationale": "Recency required; web search reaches current arXiv listings."
+        }
+      ],
+      "corpus_queries": [
+        "LLM multi-agent uncertainty propagation theoretical",
+        "delta method error propagation compositional pipeline"
+      ],
+      "web_queries": [
+        "LLM runtime uncertainty intervention 2024 arxiv"
+      ]
+    }
+  },
+  {
+    "id": "good_005",
+    "description": "Minimal but complete: fewer sub-questions than ideal but every constraint is identified, every assumption is explicit, and the plan is fully executable without hidden decisions.",
+    "question": "How does uncertainty propagation in LLM-based agents compare theoretically to classical error propagation methods, and what recent runtime intervention approaches have been proposed in the literature?",
+    "plan": {
+      "constraints": [
+        "Comparison between LLM agent uncertainty and classical error propagation — not standalone description of either.",
+        "Temporal: 'recent' = last 12 months. Explicit assumption.",
+        "Intervention type: runtime (during inference), not training-time."
+      ],
+      "assumptions": [
+        "Classical = delta-method / GUM. Alternative classical frameworks excluded unless retrieval surfaces them; this exclusion is recorded.",
+        "12-month definition of 'recent' chosen for tractability. A different time window would produce a different result.",
+        "Part A (theoretical) and Part B (runtime interventions) are both required. A plan addressing only one part is incomplete."
+      ],
+      "sub_questions": [
+        {
+          "id": "SQ1",
+          "text": "Classical delta-method uncertainty propagation — formal treatment.",
+          "source": "corpus",
+          "rationale": "Foundational, corpus-indexed."
+        },
+        {
+          "id": "SQ2",
+          "text": "LLM agent uncertainty propagation — theoretical framework.",
+          "source": "corpus",
+          "rationale": "Established literature in arXiv corpus."
+        },
+        {
+          "id": "SQ3",
+          "text": "Recent (last 12 months) runtime uncertainty intervention methods for LLM agents.",
+          "source": "web",
+          "rationale": "Recency necessitates web search beyond corpus snapshot."
+        }
+      ],
+      "corpus_queries": [
+        "uncertainty propagation LLM agent multi-step",
+        "Gaussian delta method error propagation sequential"
+      ],
+      "web_queries": [
+        "LLM runtime uncertainty intervention 2024"
+      ]
+    }
+  }
+]
